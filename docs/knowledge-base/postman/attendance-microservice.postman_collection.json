@@ -1,0 +1,363 @@
+{
+  "info": {
+    "name": "attendance-microservice (Pratham / Shiksha)",
+    "description": "Generated from tekdi/attendance-microservice@dcf1d0d (branch main) on 2026-12-02.\n\nSet collection variables locally; never commit tokens. The service does not verify tokens, but most handlers require a Bearer header to read the user id. No request or response examples are included. Do not point baseUrl at production.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api/v1",
+      "description": "Service base URL including the global prefix"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "description": "Keycloak access token — set locally, never commit"
+    },
+    {
+      "key": "tenantId",
+      "value": "",
+      "description": "Tenant UUID"
+    }
+  ],
+  "item": [
+    {
+      "name": "app",
+      "item": [
+        {
+          "name": "GET /api/v1",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": []
+            },
+            "description": "Handler: AppController.getHello() — src/app.controller.ts:8\nNo authentication guard in this service.\nNo example payload included; use the Swagger examples at /api-docs or approved samples. Response needs verification."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "attendance",
+      "item": [
+        {
+          "name": "POST /api/v1/attendance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              },
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/attendance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "attendance"
+              ]
+            },
+            "description": "Handler: AttendanceController.createAttendance() — src/modules/attendance/attendance.controller.ts:47\nNo authentication guard in this service.\nBody: AttendanceDto — see api/reference/attendance-microservice/attendance.md\nNo example payload included; use the Swagger examples at /api-docs or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/v1/attendance/list",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              },
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/attendance/list",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "attendance",
+                "list"
+              ]
+            },
+            "description": "Handler: AttendanceController.searchAttendanceNew() — src/modules/attendance/attendance.controller.ts:90\nNo authentication guard in this service.\nBody: AttendanceSearchDto — see api/reference/attendance-microservice/attendance.md\nNo example payload included; use the Swagger examples at /api-docs or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/v1/attendance/bulkAttendance",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              },
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/attendance/bulkAttendance",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "attendance",
+                "bulkAttendance"
+              ]
+            },
+            "description": "Handler: AttendanceController.multipleAttendance() — src/modules/attendance/attendance.controller.ts:126\nNo authentication guard in this service.\nBody: BulkAttendanceDTO — see api/reference/attendance-microservice/attendance.md\nNo example payload included; use the Swagger examples at /api-docs or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/v1/attendance/bulkAttendanceV2",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              },
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/attendance/bulkAttendanceV2",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "attendance",
+                "bulkAttendanceV2"
+              ]
+            },
+            "description": "Handler: AttendanceController.bulkAttendanceV2() — src/modules/attendance/attendance.controller.ts:170\nNo authentication guard in this service.\nBody: BulkAttendanceDTO — see api/reference/attendance-microservice/attendance.md\nNo example payload included; use the Swagger examples at /api-docs or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /api/v1/attendance/bulkDelete",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{accessToken}}",
+                "type": "text"
+              },
+              {
+                "key": "tenantid",
+                "value": "{{tenantId}}",
+                "type": "text"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/attendance/bulkDelete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "attendance",
+                "bulkDelete"
+              ]
+            },
+            "description": "Handler: AttendanceController.bulkDeleteAttendance() — src/modules/attendance/attendance.controller.ts:214\nNo authentication guard in this service.\nBody: BulkDeleteAttendanceDTO — see api/reference/attendance-microservice/attendance.md\nNo example payload included; use the Swagger examples at /api-docs or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "role-permission",
+      "item": [
+        {
+          "name": "POST /api/v1/role-permission/create",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/role-permission/create",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "role-permission",
+                "create"
+              ]
+            },
+            "description": "Handler: RolePermissionMappingController.createPermission() — src/modules/permissionRbac/rolePermissionMapping/role-permission-mapping.controller.ts:12\nNo authentication guard in this service.\nBody: RolePermissionCreateDto — see api/reference/attendance-microservice/role-permission.md\nNo example payload included; use the Swagger examples at /api-docs or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/v1/role-permission/get",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/role-permission/get",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "role-permission",
+                "get"
+              ]
+            },
+            "description": "Handler: RolePermissionMappingController.getPermission() — src/modules/permissionRbac/rolePermissionMapping/role-permission-mapping.controller.ts:24\nNo authentication guard in this service.\nBody: string — see api/reference/attendance-microservice/role-permission.md\nNo example payload included; use the Swagger examples at /api-docs or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST /api/v1/role-permission/update",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/role-permission/update",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "role-permission",
+                "update"
+              ]
+            },
+            "description": "Handler: RolePermissionMappingController.updatePermission() — src/modules/permissionRbac/rolePermissionMapping/role-permission-mapping.controller.ts:37\nNo authentication guard in this service.\nBody: RolePermissionCreateDto — see api/reference/attendance-microservice/role-permission.md\nNo example payload included; use the Swagger examples at /api-docs or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /api/v1/role-permission/delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/role-permission/delete",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "role-permission",
+                "delete"
+              ]
+            },
+            "description": "Handler: RolePermissionMappingController.deletePermission() — src/modules/permissionRbac/rolePermissionMapping/role-permission-mapping.controller.ts:48\nNo authentication guard in this service.\nBody: string — see api/reference/attendance-microservice/role-permission.md\nNo example payload included; use the Swagger examples at /api-docs or approved samples. Response needs verification.",
+            "body": {
+              "mode": "raw",
+              "raw": "{}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
